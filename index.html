@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RVpart - Suku Cadang Kendaraan Bermotor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Loading awal saat halaman dibuka -->
+  <div id="skeletonScreen" class="skeleton-screen" role="status" aria-label="Memuat halaman"></div>
+
+  <!-- Info singkat di bagian atas -->
+  <div class="topbar d-none d-sm-block">
+    <div class="container d-flex justify-content-between align-items-center py-1">
+      <div class="d-flex gap-3">
+        <span><i class="bi bi-shield-check text-aksen me-1"></i>Sparepart terjamin original</span>
+        <span><i class="bi bi-clock me-1"></i>Senin - Sabtu, 08.00 - 17.00 WIB</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="mailto:cs@rvpart.id"><i class="bi bi-envelope me-1"></i>cs@rvpart.id</a>
+        <a href="#" onclick="salinTeks('0812-2845-7910', 'Nomor WhatsApp'); return false;"><i class="bi bi-whatsapp me-1"></i>0812-2845-7910</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigasi utama -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-rv" id="navbarUtama">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="tampilHalaman('beranda'); return false;">
+        <span class="brand-mark"><i class="bi bi-gear-wide-connected"></i></span>
+        <span>RV<span class="text-aksen">part</span></span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-label="Buka navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuUtama">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-1 pt-3 pt-lg-0">
+          <button class="nav-link btn text-start active" id="nav-beranda" onclick="tampilHalaman('beranda')">Beranda</button>
+          <button class="nav-link btn text-start" id="nav-katalog" onclick="tampilHalaman('katalog')">Katalog</button>
+          <button class="nav-link btn text-start admin" id="nav-produk" onclick="tampilHalaman('produk')">Data Produk</button>
+          <button class="nav-link btn text-start pembeli d-flex align-items-center gap-2" id="nav-transaksi" onclick="tampilHalaman('transaksi')">
+            <span>Keranjang</span>
+            <span class="badge rounded-pill badge-keranjang d-none" id="badgeKeranjang">0</span>
+          </button>
+          <button class="nav-link btn text-start admin" id="nav-laporan" onclick="tampilHalaman('laporan')">Laporan</button>
+          <button class="btn btn-rv btn-sm ms-lg-2 mt-2 mt-lg-0" id="tombolAdmin" onclick="tombolLogin()">
+            <i class="bi bi-person-lock me-1"></i>Login Admin
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-progress-bar" id="navProgressBar" aria-hidden="true"></div>
+  </nav>
+
+  <!-- Loading saat berpindah halaman -->
+  <div id="skeletonHalaman" class="skeleton-halaman d-none" aria-hidden="true"></div>
+
+  <main>
+    <!-- Halaman beranda -->
+    <section id="beranda" class="halaman tampil">
+      <header class="hero">
+        <div class="container">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7">
+              <span class="hero-label"><i class="bi bi-patch-check-fill"></i>Sparepart Original dan Bergaransi</span>
+              <h1>Temukan sparepart yang pas untuk motormu</h1>
+              <p class="hero-desc">Cari suku cadang berdasarkan nama, kode, atau merek, cek ketersediaan stok, lalu pesan langsung tanpa ribet.</p>
+              <form class="hero-search input-group" onsubmit="event.preventDefault(); cariDariBeranda();">
+                <span class="input-group-text bg-transparent border-0 text-muted ps-3"><i class="bi bi-search"></i></span>
+                <input id="cariBeranda" type="text" class="form-control border-0 shadow-none" placeholder="Cari busi, aki, kampas rem, atau kode produk...">
+                <button class="btn btn-rv px-4" type="submit">Cari</button>
+              </form>
+              <div class="hero-stats d-flex flex-wrap gap-4 mt-4">
+                <div><strong id="statTotalProduk">6</strong><span>Produk aktif</span></div>
+                <div><strong>6</strong><span>Kategori utama</span></div>
+                <div><strong>Otomatis</strong><span>Perhitungan nota</span></div>
+              </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+              <div class="hero-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="small fw-bold text-uppercase hero-panel-title">Akses Cepat</span>
+                  <span class="badge rounded-pill hero-live-badge"><i class="bi bi-dot"></i>Stok aktif</span>
+                </div>
+                <div class="d-flex flex-column gap-2" id="heroQuickList"></div>
+                <button class="btn btn-outline-light btn-sm w-100 mt-3" onclick="tampilHalaman('katalog')">Jelajahi semua katalog <i class="bi bi-arrow-right ms-1"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barisan logo mitra berjalan -->
+      <div class="mitra-marquee-section border-bottom">
+        <div class="container py-3 d-flex align-items-center gap-3 flex-column flex-md-row">
+          <span class="small fw-bold text-uppercase text-muted text-nowrap">Mitra dan Merek Resmi</span>
+          <div class="marquee-wrap flex-grow-1 w-100"><div class="marquee-track" id="daftarMitra"></div></div>
+        </div>
+      </div>
+
+      <!-- Kategori dan produk unggulan -->
+      <div class="container py-5">
+        <div class="reveal">
+          <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <div><span class="section-eyebrow">Telusuri berdasarkan</span><h2 class="section-title mb-0">Kategori Sparepart</h2></div>
+            <button class="btn btn-link link-aksen p-0 fw-semibold text-decoration-none" onclick="tampilHalaman('katalog')">Lihat semua <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="row g-3" id="daftarKategori"></div>
+        </div>
+
+        <div class="mt-5 pt-2 reveal">
+          <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <div><span class="section-eyebrow">Pilihan teratas</span><h2 class="section-title mb-0">Produk Unggulan</h2></div>
+            <button class="btn btn-outline-dark btn-sm px-3" onclick="tampilHalaman('katalog')">Buka katalog lengkap</button>
+          </div>
+          <div class="row g-4" id="unggulan"></div>
+        </div>
+
+        <!-- Ajakan lihat katalog -->
+        <div class="banner-cta mt-5 reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="banner-cta-tag"><i class="bi bi-lightning-fill me-1"></i>Layanan cepat</span>
+              <h2 class="text-white fw-bold mt-2 mb-2">Butuh cek ketersediaan untuk servis rutin?</h2>
+              <p class="mb-0 banner-cta-text">Pilih komponen di katalog, masukkan ke keranjang, dan sistem otomatis menghitung total biaya beserta nota pesanan.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end d-flex flex-wrap gap-2 justify-content-lg-end">
+              <button class="btn btn-rv px-4" onclick="tampilHalaman('katalog')"><i class="bi bi-grid me-1"></i>Buka Katalog</button>
+              <button class="btn btn-outline-light px-3" onclick="keBagian('hubungi')">Tanya kami</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keunggulan layanan -->
+        <div class="mt-5 pt-2 reveal">
+          <span class="section-eyebrow">Mengapa RVpart</span>
+          <h2 class="section-title mb-4">Belanja suku cadang lebih praktis</h2>
+          <div class="row g-3" id="daftarFitur"></div>
+        </div>
+      </div>
+
+      <!-- Bagian promo -->
+      <div class="band-promo py-5 reveal">
+        <div class="container">
+          <span class="section-eyebrow">Penawaran bulan ini</span>
+          <h2 id="promo" class="section-title text-white mb-4 bagian">Promo dan Paket Servis</h2>
+          <div class="row g-4" id="daftarPromo"></div>
+        </div>
+      </div>
+
+      <!-- Testimoni dan formulir kontak -->
+      <div class="container py-5">
+        <div class="reveal mb-5">
+          <span class="section-eyebrow">Pengalaman pembeli</span>
+          <h2 id="testimoni" class="section-title mb-4 bagian">Kata Pelanggan</h2>
+          <div class="row g-4" id="daftarTestimoni"></div>
+        </div>
+
+        <div id="hubungi" class="bagian row g-4 align-items-center reveal">
+          <div class="col-lg-5">
+            <span class="section-eyebrow">Butuh bantuan?</span>
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="text-muted mb-4">Masih ragu memilih komponen yang cocok? Kirim pertanyaan lewat formulir di samping pada jam kerja kami.</p>
+            <div class="d-flex flex-column gap-3 kontak-info">
+              <div class="d-flex align-items-center gap-3"><span class="kontak-icon"><i class="bi bi-geo-alt-fill"></i></span><span>Jl. Raya Kaliwungu No. 48, Kendal, Jawa Tengah 51372</span></div>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3"><span class="kontak-icon"><i class="bi bi-whatsapp"></i></span><span>0812-2845-7910</span></div>
+                <button type="button" class="btn-salin" onclick="salinTeks('0812-2845-7910', 'Nomor WhatsApp')"><i class="bi bi-copy me-1"></i>Salin</button>
+              </div>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-3"><span class="kontak-icon"><i class="bi bi-envelope-fill"></i></span><a href="mailto:cs@rvpart.id" class="text-decoration-none text-reset">cs@rvpart.id</a></div>
+                <button type="button" class="btn-salin" onclick="salinTeks('cs@rvpart.id', 'Alamat Email')"><i class="bi bi-copy me-1"></i>Salin</button>
+              </div>
+              <div class="d-flex align-items-center gap-3"><span class="kontak-icon"><i class="bi bi-clock-fill"></i></span><span>Senin - Sabtu, 08.00 - 17.00 WIB</span></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form class="panel p-4" onsubmit="kirimPesan(event)" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6"><label for="namaKontak" class="form-label small">Nama lengkap</label><input id="namaKontak" type="text" class="form-control" placeholder="Contoh: Budi Santoso"></div>
+                <div class="col-md-6"><label for="emailKontak" class="form-label small">Email</label><input id="emailKontak" type="email" class="form-control" placeholder="budi.santoso@gmail.com"></div>
+                <div class="col-12"><label for="isiKontak" class="form-label small">Pesan</label><textarea id="isiKontak" class="form-control" rows="4" placeholder="Contoh: Mau tanya stok kampas rem depan motor matic..."></textarea></div>
+                <div class="col-12"><div id="pesanKontak" role="alert"></div><button class="btn btn-rv px-4" type="submit"><i class="bi bi-send me-1"></i>Kirim pesan</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman katalog produk -->
+    <section id="katalog" class="halaman container py-5">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+        <div><span class="section-eyebrow">Daftar suku cadang</span><h2 class="section-title mb-0">Katalog Produk</h2></div>
+        <span class="text-muted small" id="infoJumlahKatalog">Menampilkan 0 produk</span>
+      </div>
+      <div class="panel mb-4">
+        <div class="row g-2 align-items-center">
+          <div class="col-lg-6">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+              <input id="cari" type="text" class="form-control border-start-0 ps-0" placeholder="Cari nama, kode, atau merek..." oninput="tampilKatalog()">
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3"><select id="filter" class="form-select" onchange="tampilKatalog(true)"></select></div>
+          <div class="col-sm-6 col-lg-3">
+            <select id="urut" class="form-select" onchange="tampilKatalog(true)">
+              <option value="default">Urutan bawaan</option>
+              <option value="harga-asc">Harga terendah</option>
+              <option value="harga-desc">Harga tertinggi</option>
+              <option value="nama-asc">Nama A - Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3" id="pillKategori"></div>
+      </div>
+      <div class="row g-4" id="gridKatalog"></div>
+    </section>
+
+    <!-- Halaman data produk khusus admin -->
+    <section id="produk" class="halaman container py-5">
+      <span class="section-eyebrow">Panel admin</span>
+      <h2 class="section-title mb-4">Data Master Produk</h2>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <form class="panel form-sticky" onsubmit="simpanProduk(event)" novalidate>
+            <h3 class="h5 fw-bold mb-3" id="judulForm">Tambah produk baru</h3>
+            <div class="mb-2"><label for="kode" class="form-label small mb-1">Kode produk</label><input id="kode" type="text" class="form-control" placeholder="Contoh: RV-007"></div>
+            <div class="mb-2"><label for="nama" class="form-label small mb-1">Nama sparepart</label><input id="nama" type="text" class="form-control" placeholder="Nama lengkap sparepart"></div>
+            <div class="mb-2"><label for="merek" class="form-label small mb-1">Merek</label><input id="merek" type="text" class="form-control" placeholder="Contoh: NGK, Aspira"></div>
+            <div class="mb-2"><label for="kategori" class="form-label small mb-1">Kategori</label><select id="kategori" class="form-select"></select></div>
+            <div class="row g-2 mb-2">
+              <div class="col-7"><label for="harga" class="form-label small mb-1">Harga</label><input id="harga" type="number" class="form-control" placeholder="50000"></div>
+              <div class="col-5"><label for="stok" class="form-label small mb-1">Stok</label><input id="stok" type="number" class="form-control" placeholder="10"></div>
+            </div>
+            <div class="mb-3"><label for="gambar" class="form-label small mb-1">Lokasi gambar</label><input id="gambar" type="text" class="form-control" placeholder="Contoh: img/busi.jpg"></div>
+            <div id="pesanProduk" role="alert"></div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-rv flex-grow-1" type="submit"><i class="bi bi-check2-circle me-1"></i>Simpan</button>
+              <button class="btn btn-outline-dark" type="button" onclick="batalEdit()">Batal</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-8">
+          <div class="panel">
+            <div class="row g-2 mb-3">
+              <div class="col-sm-7"><input id="cariTabel" type="text" class="form-control" placeholder="Cari kode, nama, atau merek..." oninput="tampilTabel()"></div>
+              <div class="col-sm-5"><select id="filterTabel" class="form-select" onchange="tampilTabel()"></select></div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Kode</th><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th class="text-end">Aksi</th></tr></thead>
+                <tbody id="tabelProduk"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman keranjang dan pemesanan -->
+    <section id="transaksi" class="halaman container py-5">
+      <span class="section-eyebrow">Proses pemesanan</span>
+      <h2 class="section-title mb-4">Keranjang Belanja</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="panel mb-3">
+            <h3 class="h6 fw-bold mb-3">Tambah produk ke keranjang</h3>
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-7"><label for="pilih" class="form-label small mb-1">Pilih sparepart</label><select id="pilih" class="form-select"></select></div>
+              <div class="col-4 col-sm-2"><label for="jumlah" class="form-label small mb-1">Qty</label><input id="jumlah" type="number" min="1" value="1" class="form-control"></div>
+              <div class="col-8 col-sm-3"><button class="btn btn-rv w-100" type="button" onclick="tambahKeranjang()"><i class="bi bi-plus-lg"></i> Tambah</button></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead><tr><th>Produk</th><th class="text-center">Qty</th><th>Harga</th><th>Subtotal</th><th class="text-end">Hapus</th></tr></thead>
+                <tbody id="tabelKeranjang"></tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+              <span class="text-muted fw-semibold">Total Pembayaran</span>
+              <span id="total" class="total-bayar">Rp0</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <form class="panel form-sticky" onsubmit="simpanTransaksi(event)" novalidate>
+            <h3 class="h5 fw-bold mb-3">Data Pembeli</h3>
+            <div class="mb-2"><label for="pembeli" class="form-label small mb-1">Nama lengkap</label><input id="pembeli" type="text" class="form-control" placeholder="Nama penerima pesanan"></div>
+            <div class="mb-2"><label for="telepon" class="form-label small mb-1">Nomor HP</label><input id="telepon" type="tel" class="form-control" placeholder="Contoh: 081234567890"></div>
+            <div class="mb-3"><label for="alamat" class="form-label small mb-1">Alamat pengiriman</label><textarea id="alamat" class="form-control" rows="3" placeholder="Jalan, nomor rumah, kecamatan, kota"></textarea></div>
+            <div id="pesanTransaksi" role="alert"></div>
+            <button class="btn btn-rv w-100 py-2" type="submit"><i class="bi bi-bag-check me-1"></i>Buat pesanan</button>
+            <p class="small text-muted text-center mt-2 mb-0">Stok otomatis berkurang setelah pesanan dibuat.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman laporan penjualan khusus admin -->
+    <section id="laporan" class="halaman container py-5">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+        <div><span class="section-eyebrow">Ringkasan admin</span><h2 class="section-title mb-0">Laporan Penjualan</h2></div>
+        <button class="btn btn-outline-danger btn-sm" onclick="resetData()"><i class="bi bi-arrow-counterclockwise me-1"></i>Kembalikan data awal</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon"><i class="bi bi-receipt"></i></div><div><span class="text-muted small">Total transaksi</span><b id="jmlTransaksi">0</b></div></div></div>
+        <div class="col-md-4"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon stat-icon-merah"><i class="bi bi-wallet2"></i></div><div><span class="text-muted small">Total pendapatan</span><b id="pendapatan">Rp0</b></div></div></div>
+        <div class="col-md-4"><div class="stat-card d-flex align-items-center gap-3"><div class="stat-icon stat-icon-gelap"><i class="bi bi-box2-heart"></i></div><div><span class="text-muted small">Produk terjual</span><b id="terjual">0</b></div></div></div>
+      </div>
+      <div class="panel">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>No Nota</th><th>Tanggal</th><th>Pembeli</th><th>Jumlah Item</th><th>Total</th><th class="text-end">Aksi</th></tr></thead>
+            <tbody id="tabelLaporan"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bagian bawah halaman -->
+  <footer class="footer-rv pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <h3 class="h4 text-white fw-bold d-flex align-items-center gap-2 mb-3"><span class="brand-mark"><i class="bi bi-gear-wide-connected"></i></span><span>RV<span class="text-aksen">part</span></span></h3>
+          <p class="small mb-0">Toko suku cadang kendaraan bermotor dengan katalog rapi, stok transparan, dan pemesanan mudah.</p>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h4 class="h6 text-white fw-bold mb-3">Kontak dan Alamat</h4>
+          <p class="small mb-1">Jl. Raya Kaliwungu No. 48, Kendal, Jawa Tengah 51372</p>
+          <p class="small mb-1">WhatsApp: <a href="#" class="text-decoration-none text-reset" onclick="salinTeks('0812-2845-7910', 'Nomor WhatsApp'); return false;">0812-2845-7910</a></p>
+          <p class="small mb-1">Email: <a href="mailto:cs@rvpart.id" class="text-decoration-none text-reset">cs@rvpart.id</a></p>
+          <p class="small mb-0">Senin - Sabtu, 08.00 - 17.00 WIB</p>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <h4 class="h6 text-white fw-bold mb-3">Jelajahi</h4>
+          <ul class="list-unstyled small footer-links mb-0">
+            <li><a href="#" onclick="tampilHalaman('beranda'); return false;">Beranda</a></li>
+            <li><a href="#" onclick="tampilHalaman('katalog'); return false;">Katalog Produk</a></li>
+            <li class="pembeli"><a href="#" onclick="tampilHalaman('transaksi'); return false;">Keranjang</a></li>
+            <li><a href="#" onclick="keBagian('promo'); return false;">Promo</a></li>
+            <li><a href="#" onclick="keBagian('testimoni'); return false;">Testimoni</a></li>
+            <li><a href="#" onclick="keBagian('hubungi'); return false;">Hubungi Kami</a></li>
+            <li class="admin"><a href="#" onclick="tampilHalaman('produk'); return false;">Data Produk</a></li>
+            <li class="admin"><a href="#" onclick="tampilHalaman('laporan'); return false;">Laporan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small py-3">
+        <span>&copy; 2026 RVpart - Rashya Vanes</span>
+        <span class="footer-status"><span class="status-dot"></span>Sistem Aktif</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol kembali ke atas -->
+  <button type="button" id="btnKeAtas" class="btn-ke-atas" aria-label="Kembali ke atas" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Modal untuk detail produk, nota, dan login -->
+  <div class="modal fade" id="modalDetail" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h3 class="modal-title h5 fw-bold" id="judulModal"></h3>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-3" id="isiModal"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi singkat di pojok bawah -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastNotif" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2" id="isiToast"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

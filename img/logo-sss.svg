@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 56" width="165" height="56" role="img" aria-label="SSS Racing Chain &amp; Sprocket">
+  <circle cx="28" cy="28" r="19" fill="none" stroke="#c92a2a" stroke-width="5" stroke-dasharray="6 4"/>
+  <circle cx="28" cy="28" r="10" fill="#18181b"/>
+  <circle cx="28" cy="28" r="4" fill="#fff"/>
+  <text x="58" y="35" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="29" letter-spacing="1" fill="#c92a2a">SSS</text>
+  <text x="59" y="46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1.4" fill="#18181b">RACING CHAIN</text>
+</svg>

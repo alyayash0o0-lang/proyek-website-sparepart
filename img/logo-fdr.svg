@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 56" width="175" height="56" role="img" aria-label="FDR Tire">
+  <rect x="2" y="10" width="42" height="36" rx="8" fill="#18181b"/>
+  <path d="M11 38c6-12 18-16 25-16" fill="none" stroke="#e8590c" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M17 41c4-7 11-10 17-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="54" y="35" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="28" letter-spacing="1.2" fill="#18181b">FDR</text>
+  <text x="55" y="46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1.7" fill="#c92a2a">MOTORCYCLE TIRE</text>
+</svg>
